@@ -1,11 +1,11 @@
--- Crear base de datos
-CREATE DATABASE catalogo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS catalogo_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
--- Crear usuario (puedes cambiar 'django_user' y 'Password123!' por lo que prefieras)
-CREATE USER 'django_user'@'localhost' IDENTIFIED BY 'Password123!';
+CREATE USER IF NOT EXISTS 'django_user'@'localhost' IDENTIFIED BY 'Password123!';
+CREATE USER IF NOT EXISTS 'django_user'@'127.0.0.1' IDENTIFIED BY 'Password123!';
 
--- Asignar permisos completos sobre la base de datos al usuario
 GRANT ALL PRIVILEGES ON catalogo_db.* TO 'django_user'@'localhost';
+GRANT ALL PRIVILEGES ON catalogo_db.* TO 'django_user'@'127.0.0.1';
 
--- Aplicar los cambios de privilegios
 FLUSH PRIVILEGES;
