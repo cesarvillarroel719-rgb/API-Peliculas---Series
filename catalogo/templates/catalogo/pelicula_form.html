@@ -1,17 +1,16 @@
 {% extends 'catalogo/base.html' %}
 
-{% block title %}Detalle de {{ pelicula.titulo }}{% endblock %}
+{% block title %}{% if form.instance.pk %}Editar Película{% else %}Nueva Película{% endif %}{% endblock %}
 
 {% block content %}
-    <h1>{{ pelicula.titulo }}</h1>
-    <p><strong>Director:</strong> {{ pelicula.director }}</p>
-    <p><strong>Fecha de estreno:</strong> {{ pelicula.fecha_estreno }}</p>
-    <p><strong>Calificación:</strong> {{ pelicula.calificacion }}</p>
-    <p><strong>Descripción:</strong> {{ pelicula.descripcion }}</p>
+    <h1>{% if form.instance.pk %}Editar Película{% else %}Nueva Película{% endif %}</h1>
 
-    <div style="margin-top: 20px;">
-        <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-primary">Editar</a>
-        <a href="{% url 'pelicula_delete' pelicula.pk %}" class="btn btn-danger">Eliminar</a>
-        <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Volver al listado</a>
-    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
 {% endblock %}
