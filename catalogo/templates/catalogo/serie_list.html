@@ -1,0 +1,39 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}Listado de Series{% endblock %}
+
+{% block content %}
+    <h1>Series</h1>
+    <a href="{% url 'serie_create' %}" class="btn btn-primary">+ Nueva serie</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Fecha de estreno</th>
+                <th>Temporadas</th>
+                <th>Finalizada</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for serie in series %}
+            <tr>
+                <td>{{ serie.titulo }}</td>
+                <td>{{ serie.fecha_estreno }}</td>
+                <td>{{ serie.temporadas }}</td>
+                <td>{% if serie.finalizada %}Sí{% else %}No{% endif %}</td>
+                <td>
+                    <a href="{% url 'serie_detail' serie.pk %}" class="btn btn-secondary">Detalle</a>
+                    <a href="{% url 'serie_update' serie.pk %}" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'serie_delete' serie.pk %}" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay series registradas todavía.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}Detalle de {{ pelicula.titulo }}{% endblock %}
+
+{% block content %}
+    <h1>{{ pelicula.titulo }}</h1>
+    <p><strong>Director:</strong> {{ pelicula.director }}</p>
+    <p><strong>Fecha de estreno:</strong> {{ pelicula.fecha_estreno }}</p>
+    <p><strong>Calificación:</strong> {{ pelicula.calificacion }}</p>
+    <p><strong>Descripción:</strong> {{ pelicula.descripcion }}</p>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-primary">Editar</a>
+        <a href="{% url 'pelicula_delete' pelicula.pk %}" class="btn btn-danger">Eliminar</a>
+        <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Volver al listado</a>
+    </div>
+{% endblock %}

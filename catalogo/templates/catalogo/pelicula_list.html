@@ -1,0 +1,39 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}Listado de Películas{% endblock %}
+
+{% block content %}
+    <h1>Películas</h1>
+    <a href="{% url 'pelicula_create' %}" class="btn btn-primary">+ Nueva película</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Director</th>
+                <th>Fecha de estreno</th>
+                <th>Calificación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pelicula in peliculas %}
+            <tr>
+                <td>{{ pelicula.titulo }}</td>
+                <td>{{ pelicula.director }}</td>
+                <td>{{ pelicula.fecha_estreno }}</td>
+                <td>{{ pelicula.calificacion }}</td>
+                <td>
+                    <a href="{% url 'pelicula_detail' pelicula.pk %}" class="btn btn-secondary">Detalle</a>
+                    <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'pelicula_delete' pelicula.pk %}" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay películas registradas todavía.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

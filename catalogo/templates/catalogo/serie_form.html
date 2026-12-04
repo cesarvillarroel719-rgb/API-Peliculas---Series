@@ -1,0 +1,22 @@
+{% extends 'catalogo/base.html' %}
+
+{% block title %}{% if object %}Editar serie{% else %}Crear serie{% endif %}{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}Editar serie{% else %}Nueva serie{% endif %}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="campo">
+                <label for="{{ field.id_for_label }}"><strong>{{ field.label }}</strong></label>
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: #dc2626; font-size: 0.85rem;">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'serie_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}
