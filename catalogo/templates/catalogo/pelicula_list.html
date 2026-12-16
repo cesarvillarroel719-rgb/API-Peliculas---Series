@@ -4,7 +4,10 @@
 
 {% block content %}
     <h1>Películas</h1>
-    <a href="{% url 'pelicula_create' %}" class="btn btn-primary">+ Nueva película</a>
+
+    {% if perms.catalogo.add_pelicula %}
+        <a href="{% url 'pelicula_create' %}" class="btn btn-primary">+ Nueva película</a>
+    {% endif %}
 
     <table>
         <thead>
@@ -25,8 +28,12 @@
                 <td>{{ pelicula.calificacion }}</td>
                 <td>
                     <a href="{% url 'pelicula_detail' pelicula.pk %}" class="btn btn-secondary">Detalle</a>
-                    <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-primary">Editar</a>
-                    <a href="{% url 'pelicula_delete' pelicula.pk %}" class="btn btn-danger">Eliminar</a>
+                    {% if perms.catalogo.change_pelicula %}
+                        <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-primary">Editar</a>
+                    {% endif %}
+                    {% if perms.catalogo.delete_pelicula %}
+                        <a href="{% url 'pelicula_delete' pelicula.pk %}" class="btn btn-danger">Eliminar</a>
+                    {% endif %}
                 </td>
             </tr>
             {% empty %}

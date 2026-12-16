@@ -15,6 +15,14 @@
             background-color: #0f172a;
             padding: 14px 24px;
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .nav-links, .nav-auth {
+            display: flex;
+            align-items: center;
             gap: 16px;
             flex-wrap: wrap;
         }
@@ -25,6 +33,10 @@
         }
         nav a:hover {
             color: #818cf8;
+        }
+        .nav-user {
+            color: #cbd5e1;
+            font-size: 0.9rem;
         }
         .container {
             max-width: 960px;
@@ -85,10 +97,23 @@
 </head>
 <body>
     <nav>
-        <a href="{% url 'bienvenida' %}">Inicio</a>
-        <a href="{% url 'pelicula_list' %}">Películas</a>
-        <a href="{% url 'serie_list' %}">Series</a>
-        <a href="/api/">API REST</a>
+        <div class="nav-links">
+            <a href="{% url 'bienvenida' %}">Inicio</a>
+            <a href="{% url 'pelicula_list' %}">Películas</a>
+            <a href="{% url 'serie_list' %}">Series</a>
+            <a href="/api/">API REST</a>
+        </div>
+        <div class="nav-auth">
+            {% if user.is_authenticated %}
+                <span class="nav-user">Usuario: <strong>{{ user.username }}</strong></span>
+                <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
     </nav>
     <div class="container">
         {% block content %}{% endblock %}

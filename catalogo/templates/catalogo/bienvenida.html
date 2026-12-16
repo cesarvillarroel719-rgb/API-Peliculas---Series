@@ -1,0 +1,19 @@
+{% extends "catalogo/base.html" %}
+
+{% block title %}Inicio — API Películas y Series{% endblock %}
+
+{% block content %}
+    <h1>API Películas y Series</h1>
+    <p>Sistema centralizado para la gestión de contenido multimedia y registros históricos.</p>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'pelicula_list' %}" class="btn btn-primary">Películas</a>
+        <a href="{% url 'serie_list' %}" class="btn btn-primary">Series</a>
+        <a href="/api/" class="btn btn-secondary">API REST</a>
+        <a href="/admin/" class="btn btn-secondary">Administración</a>
+    </div>
+
+    <p style="margin-top: 20px; color: #16a34a; font-weight: bold;">
+        ● Sistema Operativo
+    </p>
+{% endblock %}

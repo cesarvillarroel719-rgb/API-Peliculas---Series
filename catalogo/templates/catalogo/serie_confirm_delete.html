@@ -4,11 +4,17 @@
 
 {% block content %}
     <h1>Confirmar eliminación</h1>
-    <p>¿Estás seguro de que deseas eliminar la serie <strong>"{{ serie.titulo }}"</strong>?</p>
 
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-        <a href="{% url 'serie_list' %}" class="btn btn-secondary">Cancelar</a>
-    </form>
+    {% if perms.catalogo.delete_serie %}
+        <p>¿Estás seguro de que deseas eliminar la serie <strong>"{{ serie.titulo }}"</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'serie_list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    {% else %}
+        <p>No tienes permisos para eliminar series.</p>
+        <a href="{% url 'serie_list' %}" class="btn btn-secondary">Volver al listado</a>
+    {% endif %}
 {% endblock %}

@@ -10,8 +10,12 @@
     <p><strong>Descripción:</strong> {{ serie.descripcion }}</p>
 
     <div style="margin-top: 20px;">
-        <a href="{% url 'serie_update' serie.pk %}" class="btn btn-primary">Editar</a>
-        <a href="{% url 'serie_delete' serie.pk %}" class="btn btn-danger">Eliminar</a>
+        {% if perms.catalogo.change_serie %}
+            <a href="{% url 'serie_update' serie.pk %}" class="btn btn-primary">Editar</a>
+        {% endif %}
+        {% if perms.catalogo.delete_serie %}
+            <a href="{% url 'serie_delete' serie.pk %}" class="btn btn-danger">Eliminar</a>
+        {% endif %}
         <a href="{% url 'serie_list' %}" class="btn btn-secondary">Volver al listado</a>
     </div>
 {% endblock %}

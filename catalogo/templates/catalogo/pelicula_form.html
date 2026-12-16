@@ -5,12 +5,33 @@
 {% block content %}
     <h1>{% if form.instance.pk %}Editar Película{% else %}Nueva Película{% endif %}</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <div style="margin-top: 20px;">
-            <button type="submit" class="btn btn-primary">Guardar</button>
-            <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Cancelar</a>
-        </div>
-    </form>
+    {% if form.instance.pk %}
+        {% if perms.catalogo.change_pelicula %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        {% else %}
+            <p>No tienes permisos para editar películas.</p>
+            <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Volver al listado</a>
+        {% endif %}
+    {% else %}
+        {% if perms.catalogo.add_pelicula %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        {% else %}
+            <p>No tienes permisos para crear películas.</p>
+            <a href="{% url 'pelicula_list' %}" class="btn btn-secondary">Volver al listado</a>
+        {% endif %}
+    {% endif %}
 {% endblock %}
